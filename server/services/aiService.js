@@ -69,11 +69,20 @@ ${conversation}
       contents: prompt,
     });
 
-    return response.text.trim();
+    const summary = response.text.trim();
+    if (!summary) {
+      throw new Error('Gemini returned an empty summary response');
+    }
+
+    return summary;
   } catch (error) {
     console.error('❌ Gemini Summary Error:', error);
 
-    return 'Summary generation failed.';
+    throw new Error(
+      `Failed to generate summary: ${
+        error.message || 'Unknown Gemini error'
+      }`
+    );
   }
 }
 

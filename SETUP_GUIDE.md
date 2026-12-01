@@ -12,7 +12,7 @@ npm install
 Create `.env` file:
 ```
 MONGODB_URI=your_mongodb_connection_string
-OPENAI_API_KEY=your_openai_api_key
+GEMINI_API_KEY=your_GEMINI_API_KEY
 PORT=5000
 NODE_ENV=development
 FRONTEND_URL=http://localhost:3000

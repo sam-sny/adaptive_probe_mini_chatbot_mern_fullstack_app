@@ -7,7 +7,7 @@
 PORT=5000
 NODE_ENV=development
 MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/adaptive-probe?retryWrites=true&w=majority
-OPENAI_API_KEY=sk-proj-your-key
+GEMINI_API_KEY=sk-proj-your-key
 FRONTEND_URL=http://localhost:3000
 ```
 
@@ -41,7 +41,7 @@ Uses Next.js hot reload.
 PORT=5000
 NODE_ENV=production
 MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/adaptive-probe?retryWrites=true&w=majority
-OPENAI_API_KEY=sk-proj-your-key
+GEMINI_API_KEY=sk-proj-your-key
 FRONTEND_URL=https://yourdomain.com
 LOG_LEVEL=info
 ```

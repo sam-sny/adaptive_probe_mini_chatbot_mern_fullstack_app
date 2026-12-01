@@ -109,7 +109,7 @@ Create a `.env` file in the `server/` directory (copy from `.env.example`):
 
 ```env
 MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/adaptive-probe?retryWrites=true&w=majority
-OPENAI_API_KEY=sk-proj-your-openai-api-key-here
+GEMINI_API_KEY=sk-proj-your-openai-api-key-here
 PORT=5000
 NODE_ENV=development
 FRONTEND_URL=http://localhost:3000
@@ -236,7 +236,7 @@ Get full session transcript with AI summary
 - Check internet connection
 
 ### OpenAI API errors
-- Verify OPENAI_API_KEY is valid and has available credits
+- Verify GEMINI_API_KEY is valid and has available credits
 - Check rate limits at platform.openai.com
 
 ### Frontend can't connect to backend

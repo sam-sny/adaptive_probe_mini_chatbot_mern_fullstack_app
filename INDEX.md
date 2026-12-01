@@ -152,7 +152,7 @@ Before you start, verify you have:
 ```bash
 # Backend
 server/.env
-# Contains: MONGODB_URI, OPENAI_API_KEY, PORT, etc.
+# Contains: MONGODB_URI, GEMINI_API_KEY, PORT, etc.
 
 # Frontend
 client/.env.local

@@ -90,6 +90,12 @@ export const SessionsList = () => {
               </div>
             )}
 
+            {session.summaryError && (
+              <p className="mb-3 text-xs text-red-700">
+                Summary unavailable: {session.summaryError}
+              </p>
+            )}
+
             <p className="text-xs text-gray-500">
               {new Date(session.createdAt).toLocaleDateString()}
             </p>

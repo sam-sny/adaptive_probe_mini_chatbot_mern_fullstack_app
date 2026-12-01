@@ -116,10 +116,10 @@ node test-mongo.js
 **2a. Check API Key Format**
 ```
 # WRONG:
-OPENAI_API_KEY=my-api-key
+GEMINI_API_KEY=my-api-key
 
 # CORRECT (starts with sk-proj-):
-OPENAI_API_KEY=sk-proj-xxxxxxxxxxxxxxxxxxxxx
+GEMINI_API_KEY=sk-proj-xxxxxxxxxxxxxxxxxxxxx
 ```
 
 **2b. Verify Key is Valid**
@@ -145,7 +145,7 @@ OPENAI_API_KEY=sk-proj-xxxxxxxxxxxxxxxxxxxxx
 const { OpenAI } = require('openai');
 
 const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+  apiKey: process.env.GEMINI_API_KEY,
 });
 
 (async () => {
@@ -370,7 +370,7 @@ You might have hit rate limits. Wait a few minutes and try again.
 # From server folder:
 node -e "
 const { OpenAI } = require('openai');
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+const openai = new OpenAI({ apiKey: process.env.GEMINI_API_KEY });
 openai.chat.completions.create({
   model: 'gpt-4o-mini',
   messages: [{ role: 'user', content: 'Hello' }],
@@ -406,7 +406,7 @@ touch .env
 Add to it:
 ```env
 MONGODB_URI=mongodb+srv://...
-OPENAI_API_KEY=sk-proj-...
+GEMINI_API_KEY=sk-proj-...
 PORT=5000
 NODE_ENV=development
 FRONTEND_URL=http://localhost:3000

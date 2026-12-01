@@ -121,12 +121,20 @@ function SessionDetailContent() {
         </div>
 
         {/* Summary */}
-        {session.summary && (
+        {session.isCompleted && (
           <div className="bg-white rounded-lg border border-gray-200 p-6 shadow-sm mb-6">
             <h2 className="text-lg font-bold text-gray-900 mb-3">📊 AI-Generated Summary</h2>
-            <div className="text-gray-700 whitespace-pre-wrap text-sm leading-relaxed">
-              {session.summary}
-            </div>
+            {session.summary ? (
+              <div className="text-gray-700 whitespace-pre-wrap text-sm leading-relaxed">
+                {session.summary}
+              </div>
+            ) : session.summaryError ? (
+              <p className="text-red-700 text-sm leading-relaxed">
+                The interview is complete, but the summary could not be generated: {session.summaryError}
+              </p>
+            ) : (
+              <p className="text-gray-700 text-sm leading-relaxed">The summary is not available yet.</p>
+            )}
           </div>
         )}
 

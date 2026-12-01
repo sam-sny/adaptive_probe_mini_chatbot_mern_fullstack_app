@@ -86,16 +86,21 @@ exports.submitAnswer = async (req, res, next) => {
       aiReply === 'SESSION_COMPLETE' || session.probeCount >= 3;
 
     if (isSessionComplete) {
-      // Generate AI summary for this interview
-      const summary = await generateSummary(session.messages);
-
       session.isCompleted = true;
-      session.summary = summary;
+      session.summary = null;
+      session.summaryError = null;
       session.messages.push({
         role: 'assistant',
         content:
           'Thank you for your valuable insights! Your interview is now complete.',
       });
+
+      try {
+        session.summary = await generateSummary(session.messages.slice(0, -1));
+      } catch (error) {
+        console.error('Failed to generate interview summary:', error);
+        session.summaryError = error.message;
+      }
     } else {
       // Continue with next probe
       session.probeCount += 1;
@@ -160,7 +165,9 @@ exports.getAllSessions = async (req, res, next) => {
     // Only return sessions belonging to the current user
     const sessions = await Session.find({ userId: req.userId })
       .sort({ createdAt: -1 })
-      .select('_id studyContext probeCount isCompleted summary createdAt updatedAt');
+      .select(
+        '_id studyContext probeCount isCompleted summary summaryError createdAt updatedAt'
+      );
 
     res.status(200).json({
       success: true,
@@ -194,6 +201,7 @@ exports.getSessionTranscript = async (req, res, next) => {
         studyContext: session.studyContext,
         messages: session.messages,
         summary: session.summary,
+        summaryError: session.summaryError,
         isCompleted: session.isCompleted,
         probeCount: session.probeCount,
         createdAt: session.createdAt,

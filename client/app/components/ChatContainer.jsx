@@ -102,7 +102,15 @@ export const ChatContainer = () => {
         {session.isCompleted && (
           <div className="mt-4 p-4 bg-green-50 border border-green-200 rounded-lg">
             <p className="text-sm font-semibold text-green-800 mb-2">📊 Interview Summary:</p>
-            <p className="text-sm text-green-700">{session.summary}</p>
+            {session.summary ? (
+              <p className="text-sm text-green-700 whitespace-pre-wrap">{session.summary}</p>
+            ) : session.summaryError ? (
+              <p className="text-sm text-red-700">
+                The interview is complete, but the summary could not be generated: {session.summaryError}
+              </p>
+            ) : (
+              <p className="text-sm text-gray-700">The summary is not available yet.</p>
+            )}
           </div>
         )}
       </div>

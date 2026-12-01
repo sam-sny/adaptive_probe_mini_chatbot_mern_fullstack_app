@@ -72,7 +72,7 @@ Open `.env` in your editor and paste:
 MONGODB_URI=mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/adaptive-probe?retryWrites=true&w=majority
 
 # OpenAI API Key (from Step 2)
-OPENAI_API_KEY=sk-proj-xxxxxxxxxxxxx
+GEMINI_API_KEY=sk-proj-xxxxxxxxxxxxx
 
 # Server Configuration
 PORT=5000

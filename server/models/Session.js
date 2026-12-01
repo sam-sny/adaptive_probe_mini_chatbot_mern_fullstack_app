@@ -51,6 +51,11 @@ const SessionSchema = new mongoose.Schema({
     default: null,
   },
 
+  summaryError: {
+    type: String,
+    default: null,
+  },
+
   // Metadata for admin dashboard
   createdAt: {
     type: Date,
