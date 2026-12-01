@@ -71,7 +71,7 @@ ${conversation}
 
     const summary = response.text.trim();
     if (!summary) {
-      throw new Error('Gemini returned an empty summary response');
+      throw new Error('Gemini returned empty summary response');
     }
 
     return summary;
