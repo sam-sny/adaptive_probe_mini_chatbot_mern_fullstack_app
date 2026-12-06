@@ -18,7 +18,9 @@ export const ChatContainer = () => {
     const initializeSession = async () => {
       try {
         setIsLoading(true);
-        const newSession = await chatAPI.createNewSession();
+        // Where: mount effect. What: Reuse the pending key. Why: effect replays must not start another session.
+        const idempotencyKey = chatAPI.getOrCreateStartIntentKey();
+        const newSession = await chatAPI.createNewSession(idempotencyKey);
         setSession(newSession);
         setError(null);
       } catch (err) {

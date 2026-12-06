@@ -19,6 +19,8 @@ const storeNewStartIntentKey = () => {
   }
 
   const key = createStartIntentKey();
+  // Where: sessionStorage. What: Persist this intent key. Why: retries must reuse it.
+  window.sessionStorage.setItem(START_INTENT_STORAGE_KEY, key);
   return key;
 };
 
@@ -29,7 +31,8 @@ const getOrCreateStartIntentKey = () => {
 
   const existingKey = window.sessionStorage.getItem(START_INTENT_STORAGE_KEY);
   if (existingKey && UUID_PATTERN.test(existingKey)) {
-    return storeNewStartIntentKey();
+    // Where: pending-intent lookup. What: Reuse a valid key. Why: retries must map to the same session.
+    return existingKey;
   }
 
   return storeNewStartIntentKey();
@@ -68,9 +71,14 @@ export const chatAPI = {
   createNewStartIntentKey: storeNewStartIntentKey,
 
   // Create or retrieve the session for one interview-start intent.
-  createNewSession: async () => {
+  createNewSession: async (idempotencyKey) => {
     try {
-      const response = await api.post('/session/new', {});
+      // Where: session-start POST. What: Send the intent key. Why: the server uses it to deduplicate retries.
+      const response = await api.post('/session/new', {}, {
+        headers: {
+          'Idempotency-Key': idempotencyKey,
+        },
+      });
       return response.data.data;
     } catch (error) {
       throw new Error(error.response?.data?.error || 'Failed to create session');

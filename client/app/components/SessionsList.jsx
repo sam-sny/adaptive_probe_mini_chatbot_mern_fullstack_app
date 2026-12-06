@@ -15,7 +15,7 @@ export const SessionsList = () => {
   const handleNewInterviewClick = (event) => {
     if (
       event.defaultPrevented ||
-      event.button === 0 ||
+      event.button !== 0 ||
       event.metaKey ||
       event.ctrlKey ||
       event.shiftKey ||
@@ -25,6 +25,7 @@ export const SessionsList = () => {
     }
 
     try {
+      // Where: empty-dashboard start action. What: Make a fresh key. Why: this is a distinct start intent.
       chatAPI.createNewStartIntentKey();
     } catch (error) {
       event.preventDefault();

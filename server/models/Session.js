@@ -73,6 +73,7 @@ const SessionSchema = new mongoose.Schema({
   },
 });
 
+// Where: Session index. What: Enforce uniqueness per user and intent key. Why: concurrent retries must share one session.
 SessionSchema.index(
   { userId: 1, idempotencyKey: 1 },
   {

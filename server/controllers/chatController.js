@@ -34,7 +34,8 @@ exports.createNewSession = async (req, res, next) => {
       session = await Session.findOneAndUpdate(
         sessionFilter,
         {
-          $set: {
+          // Where: atomic upsert. What: Initialize only on insert. Why: a replay must preserve saved interview data.
+          $setOnInsert: {
             userId: req.userId,
             idempotencyKey,
             studyContext: 'Streaming App Preferences',
