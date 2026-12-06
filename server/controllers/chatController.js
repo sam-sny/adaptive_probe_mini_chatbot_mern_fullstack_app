@@ -8,21 +8,69 @@ const { generateProbe, generateSummary } = require('../services/aiService');
  */
 exports.createNewSession = async (req, res, next) => {
   try {
+    const idempotencyKey = req.get('Idempotency-Key');
+    const isUuid =
+      typeof idempotencyKey === 'string' &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+        idempotencyKey
+      );
+
+    if (!isUuid) {
+      const err = new Error('A valid Idempotency-Key header is required');
+      err.statusCode = 400;
+      throw err;
+    }
+
     const initialQuestion =
       'Tell us about your experience using streaming services over the last month.';
 
-    const session = await Session.create({
-      userId: req.userId, // From authMiddleware
-      studyContext: 'Streaming App Preferences',
-      messages: [
+    const sessionFilter = {
+      userId: req.userId,
+      idempotencyKey,
+    };
+    let session;
+
+    try {
+      session = await Session.findOneAndUpdate(
+        sessionFilter,
         {
-          role: 'assistant',
-          content: initialQuestion,
+          $setOnInsert: {
+            userId: req.userId,
+            idempotencyKey,
+            studyContext: 'Streaming App Preferences',
+            messages: [
+              {
+                role: 'assistant',
+                content: initialQuestion,
+              },
+            ],
+            probeCount: 0,
+            isCompleted: false,
+          },
         },
-      ],
-      probeCount: 0,
-      isCompleted: false,
-    });
+        {
+          new: true,
+          upsert: true,
+          runValidators: true,
+          setDefaultsOnInsert: true,
+        }
+      );
+    } catch (error) {
+      const keyPattern = error.keyPattern || {};
+      const isIdempotencyConflict =
+        error.code === 11000 &&
+        Object.prototype.hasOwnProperty.call(keyPattern, 'userId') &&
+        Object.prototype.hasOwnProperty.call(keyPattern, 'idempotencyKey');
+
+      if (!isIdempotencyConflict) {
+        throw error;
+      }
+
+      session = await Session.findOne(sessionFilter);
+      if (!session) {
+        throw error;
+      }
+    }
 
     res.status(201).json({
       success: true,

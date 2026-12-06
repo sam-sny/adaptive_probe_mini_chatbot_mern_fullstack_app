@@ -4,10 +4,35 @@ import '../../styles/globals.css';
 
 import React from 'react';
 import Link from 'next/link';
+import { toast } from 'sonner';
 import SessionsList from '../components/SessionsList';
 import { ProtectedRoute } from '../components/ProtectedRoute';
+import { chatAPI } from '../../lib/api';
 
 export default function Dashboard() {
+  const handleNewInterviewClick = (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    try {
+      chatAPI.createNewStartIntentKey();
+    } catch (error) {
+      event.preventDefault();
+      const message =
+        error instanceof Error ? error.message : 'Failed to prepare a new interview';
+      toast.error(message);
+      console.error('Failed to prepare a new interview:', error);
+    }
+  };
+
   return (
     <ProtectedRoute>
       <div className="min-h-screen bg-gray-50">
@@ -19,7 +44,7 @@ export default function Dashboard() {
                 <h1 className="text-3xl font-bold text-gray-900">Researcher Dashboard</h1>
                 <p className="text-gray-600 mt-1">Review and analyze completed interviews</p>
               </div>
-              <Link href="/" className="btn-primary">
+              <Link href="/" className="btn-primary" onClick={handleNewInterviewClick}>
                 + New Interview
               </Link>
             </div>

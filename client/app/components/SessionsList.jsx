@@ -4,12 +4,36 @@ import '../../styles/globals.css';
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { toast } from 'sonner';
 import { chatAPI } from '../../lib/api';
 
 export const SessionsList = () => {
   const [sessions, setSessions] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const handleNewInterviewClick = (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return;
+    }
+
+    try {
+      chatAPI.createNewStartIntentKey();
+    } catch (error) {
+      event.preventDefault();
+      const message =
+        error instanceof Error ? error.message : 'Failed to prepare a new interview';
+      toast.error(message);
+      console.error('Failed to prepare a new interview:', error);
+    }
+  };
 
   useEffect(() => {
     const fetchSessions = async () => {
@@ -52,7 +76,7 @@ export const SessionsList = () => {
     return (
       <div className="text-center py-12">
         <p className="text-gray-500 mb-4">No interview sessions yet.</p>
-        <Link href="/" className="btn-primary">
+        <Link href="/" className="btn-primary" onClick={handleNewInterviewClick}>
           Start New Interview
         </Link>
       </div>

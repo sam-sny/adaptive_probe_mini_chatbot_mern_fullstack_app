@@ -24,6 +24,11 @@ const SessionSchema = new mongoose.Schema({
     required: true,
   },
 
+  idempotencyKey: {
+    type: String,
+    select: false,
+  },
+
   // Tracks who or what project this chat belongs to
   studyContext: {
     type: String,
@@ -67,6 +72,14 @@ const SessionSchema = new mongoose.Schema({
     default: Date.now,
   },
 });
+
+SessionSchema.index(
+  { userId: 1, idempotencyKey: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { idempotencyKey: { $type: 'string' } },
+  }
+);
 
 // Automatically update updatedAt timestamp on save
 SessionSchema.pre('save', function (next) {

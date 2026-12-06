@@ -18,7 +18,8 @@ export const ChatContainer = () => {
     const initializeSession = async () => {
       try {
         setIsLoading(true);
-        const newSession = await chatAPI.createNewSession();
+        const idempotencyKey = chatAPI.getOrCreateStartIntentKey();
+        const newSession = await chatAPI.createNewSession(idempotencyKey);
         setSession(newSession);
         setError(null);
       } catch (err) {
