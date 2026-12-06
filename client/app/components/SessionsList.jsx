@@ -15,7 +15,7 @@ export const SessionsList = () => {
   const handleNewInterviewClick = (event) => {
     if (
       event.defaultPrevented ||
-      event.button !== 0 ||
+      event.button === 0 ||
       event.metaKey ||
       event.ctrlKey ||
       event.shiftKey ||

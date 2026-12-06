@@ -34,7 +34,7 @@ exports.createNewSession = async (req, res, next) => {
       session = await Session.findOneAndUpdate(
         sessionFilter,
         {
-          $setOnInsert: {
+          $set: {
             userId: req.userId,
             idempotencyKey,
             studyContext: 'Streaming App Preferences',

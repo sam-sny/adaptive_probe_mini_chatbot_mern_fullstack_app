@@ -19,7 +19,6 @@ const storeNewStartIntentKey = () => {
   }
 
   const key = createStartIntentKey();
-  window.sessionStorage.setItem(START_INTENT_STORAGE_KEY, key);
   return key;
 };
 
@@ -30,7 +29,7 @@ const getOrCreateStartIntentKey = () => {
 
   const existingKey = window.sessionStorage.getItem(START_INTENT_STORAGE_KEY);
   if (existingKey && UUID_PATTERN.test(existingKey)) {
-    return existingKey;
+    return storeNewStartIntentKey();
   }
 
   return storeNewStartIntentKey();
@@ -69,13 +68,9 @@ export const chatAPI = {
   createNewStartIntentKey: storeNewStartIntentKey,
 
   // Create or retrieve the session for one interview-start intent.
-  createNewSession: async (idempotencyKey) => {
+  createNewSession: async () => {
     try {
-      const response = await api.post('/session/new', {}, {
-        headers: {
-          'Idempotency-Key': idempotencyKey,
-        },
-      });
+      const response = await api.post('/session/new', {});
       return response.data.data;
     } catch (error) {
       throw new Error(error.response?.data?.error || 'Failed to create session');
